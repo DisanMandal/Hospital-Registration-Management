@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Delete Patient | Hospital Patient Registration System{% endblock %}
+
+{% block extra_style %}
+<style>
+    .confirm-wrap { max-width: 480px; margin: 3rem auto 0; text-align: center; }
+    .confirm-wrap .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .confirm-wrap h2 { color: var(--danger); margin-bottom: 0.75rem; }
+    .confirm-wrap p { color: var(--text-muted); margin-bottom: 1.75rem; }
+    .confirm-wrap .details { background: var(--light-gray); border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem; text-align: left; font-size: 0.9rem; }
+    .actions { display: flex; gap: 0.75rem; justify-content: center; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="confirm-wrap card">
+    <div class="icon">⚠️</div>
+    <h2>Delete Patient Record?</h2>
+    <p>This action cannot be undone. Please confirm you want to permanently remove this record.</p>
+
+    <div class="details">
+        <strong>{{ patient.name }}</strong><br>
+        Age: {{ patient.age }} &nbsp;|&nbsp; Gender: {{ patient.gender }} &nbsp;|&nbsp; Blood Group: {{ patient.blood_group }}<br>
+        Doctor: {{ patient.doctor }} &nbsp;|&nbsp; Disease: {{ patient.disease }}<br>
+        Phone: {{ patient.phone }}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'patient_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

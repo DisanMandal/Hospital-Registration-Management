@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Patient Registration System{% endblock %}</title>
+    <style>
+        :root {
+            --primary-blue: #1d63c9;
+            --dark-blue: #114a9e;
+            --light-blue: #eaf2fd;
+            --light-gray: #f4f6f9;
+            --border-gray: #dde3ea;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --danger: #dc3545;
+            --success: #198754;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), var(--primary-blue));
+            color: #fff;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            flex-wrap: wrap;
+        }
+
+        .navbar .brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar .brand::before {
+            content: "🏥";
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .navbar .nav-links a {
+            font-weight: 500;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            border-bottom: 2px solid #fff;
+            opacity: 0.95;
+        }
+
+        /* Layout */
+        .content-wrap {
+            flex: 1;
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Messages */
+        .messages { list-style: none; margin-bottom: 1.25rem; }
+
+        .alert {
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+        .alert-success {
+            background: #e7f7ee;
+            color: var(--success);
+            border-left-color: var(--success);
+        }
+
+        .alert-error {
+            background: #fdeceb;
+            color: var(--danger);
+            border-left-color: var(--danger);
+        }
+
+        /* Cards / panels */
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(17, 74, 158, 0.08);
+            padding: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.55rem 1.4rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-primary { background: var(--primary-blue); color: #fff; }
+        .btn-primary:hover { background: var(--dark-blue); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(29,99,201,0.35); }
+
+        .btn-secondary { background: #fff; color: var(--primary-blue); border: 1px solid var(--primary-blue); }
+        .btn-secondary:hover { background: var(--light-blue); }
+
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-danger:hover { background: #b52a37; transform: translateY(-1px); }
+
+        .btn-sm { padding: 0.35rem 0.85rem; font-size: 0.85rem; }
+
+        /* Forms */
+        .form-control {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(29,99,201,0.15);
+        }
+
+        .form-group { margin-bottom: 1.15rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--text-dark); }
+        .errorlist { list-style: none; color: var(--danger); font-size: 0.82rem; margin-top: 0.3rem; }
+
+        /* Tables */
+        .table-responsive { overflow-x: auto; border-radius: 12px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        thead { background: var(--primary-blue); color: #fff; }
+        th, td { padding: 0.85rem 1rem; text-align: left; font-size: 0.9rem; white-space: nowrap; }
+        tbody tr { border-bottom: 1px solid var(--border-gray); transition: background 0.15s ease; }
+        tbody tr:hover { background: var(--light-blue); }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: var(--light-blue);
+            color: var(--dark-blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .navbar { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+            .content-wrap { padding: 1.25rem 1rem; }
+            .card { padding: 1.25rem; }
+        }
+    </style>
+    {% block extra_style %}{% endblock %}
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="content-wrap">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                {{ message }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>&copy; {% now "Y" %} Hospital Patient Registration System</footer>
+</body>
+</html>

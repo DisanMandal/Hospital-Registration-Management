@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}About | Hospital Patient Registration System{% endblock %}
+
+{% block extra_style %}
+<style>
+    .about-wrap { max-width: 720px; margin: 0 auto; }
+    .about-wrap h2 { color: var(--dark-blue); margin-bottom: 1rem; }
+    .about-wrap p { color: var(--text-dark); line-height: 1.7; margin-bottom: 1rem; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .tech-list span {
+        background: var(--light-blue); color: var(--dark-blue);
+        padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-wrap card">
+    <h2>About This System</h2>
+    <p>The MedCare Hospital Patient Registration System is a lightweight Django application built to help hospital staff register, search, update, and manage patient records efficiently and securely.</p>
+    <p>It uses Django's ModelForm for validated data entry, the ORM for database queries, and the messages framework for user feedback. In production, it connects to a MySQL database hosted on AWS RDS, with the application itself deployed on an EC2 instance behind Gunicorn and Nginx.</p>
+    <div class="tech-list">
+        <span>Django 5</span>
+        <span>Python 3</span>
+        <span>MySQL / AWS RDS</span>
+        <span>AWS EC2</span>
+        <span>Gunicorn + Nginx</span>
+    </div>
+</div>
+{% endblock %}

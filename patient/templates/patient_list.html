@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Patient List | Hospital Patient Registration System{% endblock %}
+
+{% block extra_style %}
+<style>
+    .list-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
+    .list-header h2 { color: var(--dark-blue); }
+    .search-form { display: flex; gap: 0.5rem; }
+    .search-form input { min-width: 240px; }
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+    .pagination { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    .pagination a, .pagination span {
+        padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-gray);
+        background: #fff; font-size: 0.85rem; color: var(--text-dark);
+    }
+    .pagination a:hover { background: var(--light-blue); }
+    .pagination .current { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+    .action-links { display: flex; gap: 0.5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="list-header">
+        <h2>Patient List</h2>
+        <form method="GET" class="search-form">
+            <input type="text" name="q" class="form-control" placeholder="Search by name, doctor, disease, phone" value="{{ query }}">
+            <button type="submit" class="btn btn-primary">Search</button>
+            {% if query %}<a href="{% url 'patient_list' %}" class="btn btn-secondary">Clear</a>{% endif %}
+        </form>
+    </div>
+
+    {% if page_obj.object_list %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Blood Group</th>
+                    <th>Doctor</th><th>Disease</th><th>Phone</th><th>Edit</th><th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in page_obj.object_list %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.age }}</td>
+                    <td>{{ p.gender }}</td>
+                    <td><span class="badge">{{ p.blood_group }}</span></td>
+                    <td>{{ p.doctor }}</td>
+                    <td>{{ p.disease }}</td>
+                    <td>{{ p.phone }}</td>
+                    <td><a href="{% url 'update_patient' p.pk %}" class="btn btn-secondary btn-sm">Edit</a></td>
+                    <td><a href="{% url 'delete_patient' p.pk %}" class="btn btn-danger btn-sm">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">&laquo; Prev</a>
+        {% endif %}
+        <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Next &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="empty-state">
+        <p>No patients found{% if query %} for "{{ query }}"{% endif %}.</p>
+        <a href="{% url 'register' %}" class="btn btn-primary" style="margin-top:1rem;">Register a Patient</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
